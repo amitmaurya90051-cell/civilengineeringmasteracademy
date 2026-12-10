@@ -54,7 +54,7 @@ API key sirf yahin rakho, kisi aur file mein nahi.
 - Aaj / 7 din ke questions aur tokens
 
 ## Site update karne ke baad
-Naya zip upload karne par phone mein purana version dikh sakta hai. `sw.js` mein `CACHE = 'cema-v23'` ka number badha do (v24, v25...), tab sabko naya code milega.
+Naya zip upload karne par phone mein purana version dikh sakta hai. `sw.js` mein `CACHE = 'cema-v24'` ka number badha do (v24, v25...), tab sabko naya code milega.
 
 ## Problem aaye to
 | Message | Matlab / Solution |
@@ -69,3 +69,9 @@ Naya zip upload karne par phone mein purana version dikh sakta hai. `sw.js` mein
 
 ## Dhyan rakho
 Ye AI preliminary jawab deta hai, approved structural design nahi. Hamesha current IS code aur qualified engineer se verify karo.
+
+## Visitor Analytics (Google Analytics 4)
+1. analytics.google.com par free account banao → Create property → Web stream (apni site ka URL).
+2. Measurement ID copy karo (`G-XXXXXXXXXX`).
+3. `index.html` aur `autocad-course.html` dono mein `var GA_ID = '';` dhundo aur ID daalo.
+4. Site upload karo. Analytics mein **Reports → Realtime** se turant dikhega.

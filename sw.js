@@ -1,5 +1,5 @@
 // CEMA service worker: offline support + installable PWA
-const CACHE = 'cema-v23';
+const CACHE = 'cema-v27';
 const CORE = ['./', 'index.html', 'autocad-course.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'images/logo.png', 'images/amit.jpg', 'images/total-station.jpg', 'images/surveyor-field.jpg',

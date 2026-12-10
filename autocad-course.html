@@ -25,6 +25,20 @@ ol{padding-left:20px;margin:8px 0}
 .note{background:var(--cm);border-left:4px solid var(--ac);padding:8px 10px;border-radius:6px;font-size:.9rem;margin-top:8px}
 #tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
 </style>
+<script>
+/* ===== VISITOR ANALYTICS (Google Analytics 4) =====
+   Apna Measurement ID yahan daalo, jaise 'G-ABCD123456'. Khaali hai to kuch load nahi hota. */
+var GA_ID = 'G-MFW2VNGV2D';
+(function(){
+  if (!GA_ID) return;
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID);
+})();
+</script>
 </head>
 <body>
 <h1>📐 AutoCAD: Basic se Advance (Step by Step)</h1>

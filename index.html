@@ -422,6 +422,20 @@ html.v5 .nav-btn.active{background:linear-gradient(90deg,#f59e0b,#f97316);color:
 #loader .spin{animation-duration:.5s}
 #loader::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,#f5b014 0 14px,#111 14px 28px)}
 </style>
+<script>
+/* ===== VISITOR ANALYTICS (Google Analytics 4) =====
+   Apna Measurement ID yahan daalo, jaise 'G-ABCD123456'. Khaali hai to kuch load nahi hota. */
+var GA_ID = 'G-MFW2VNGV2D';
+(function(){
+  if (!GA_ID) return;
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID);
+})();
+</script>
 </head>
 <style>
 #introSplash{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .15s ease}
@@ -516,6 +530,7 @@ html.v5 .nav-btn.active{background:linear-gradient(90deg,#f59e0b,#f97316);color:
     <div class="nav-btn" data-p="hwnotes" onclick="go('hwnotes')"><span>✍️ Handwritten Notes</span><span class="pill">NEW</span></div>
     <div class="nav-btn" data-p="fnotes" onclick="go('fnotes')"><span>📐 Handwritten Formula Notes</span><span class="pill">NEW</span></div>
     <div class="nav-btn" data-p="pyq" onclick="go('pyq')"><span>📄 Previous Year Papers (PDF)</span><span class="pill">NEW</span></div>
+    <div class="nav-btn" data-p="drive" onclick="go('drive')"><span>🗂️ AKTU 3rd Sem Material (Drive)</span><span class="pill">NEW</span></div>
     <div class="nav-btn" data-p="analytics" onclick="go('analytics')"><span>📈 Analytics, Study Plan & Rank</span><span class="pill">NEW</span></div>
     <div class="nav-btn" data-p="estimate" onclick="go('estimate')"><span>💰 Rate Analysis & Estimate</span><span class="pill">NEW</span></div>
     <div class="nav-btn" data-p="drawings" onclick="go('drawings')"><span>📐 Drawing Library</span><span class="pill">NEW</span></div>
@@ -1112,6 +1127,7 @@ function go(page, opts = {}) {
     hwnotes: viewHandNotes,
     fnotes: function () { return viewFNotes(); },
     pyq: viewPYQ,
+    drive: viewDriveMaterial,
     analytics: viewAnalytics,
     estimate: viewEstimate,
     drawings: viewDrawings,
@@ -4540,6 +4556,51 @@ function viewPYQ(){
   setTimeout(pdfList,0);
   h+='<div class="card"><h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">JEE aur B.Tech</h3><p style="font-size:13px;color:var(--muted);">JEE Main/Advanced me civil engineering ka alag paper nahi hota (ye admission exam hai, physics, chemistry, maths). B.Tech me AKTU ke links upar hain. Dusri university ke papers ke liye apni university ki website ya college library dekhein.</p></div></div>';
   return h;
+}
+
+/* ===== Study Material (Google Drive folders) + per-subject Notes ===== */
+var DRIVE_SUBJECTS=[
+  {n:'AKTU PYQ',i:'📄',d:'AKTU B.Tech 3rd Semester previous year question papers',id:'1Njak1Yk6TZEeZi8Eek9tAkIOtcEwdsVT'},
+  {n:'Cyber Security',i:'🛡️',d:'Notes aur study material',id:'1pTM1WLp30B8Iz-Ujii0HpZHRxenMjvC8'},
+  {n:'Engineering Mathematics 3',i:'➗',d:'Notes aur study material',id:'11rwl22JVIiEmijY_6uEUo1WkbATULabS'},
+  {n:'Engineering Mechanics',i:'⚙️',d:'Notes aur study material',id:'1bkVKlcL8nZf3qIRjKwR9hysbM2oFzWLj'},
+  {n:'Fluid Mechanics',i:'💧',d:'Notes aur study material',id:'1H59f3MdeJ06w8s8mb8H520JXu5p7ZOSW'},
+  {n:'Surveying',i:'🔭',d:'Notes aur study material',id:'1qOOP9YuSyDP2JsSSCOmHheUZRao77tyD'},
+  {n:'UHV (Universal Human Values)',i:'🧭',d:'Notes aur study material',id:'1r8aVG4sg-_anI743Io1v8lSGJQq6z6HK'}
+];
+function drvUrl(x){return 'https://drive.google.com/drive/folders/'+x.id;}
+function viewDriveMaterial(){
+  var N=(state&&state.driveNotes)||{};
+  var h='<div style="display:flex;flex-direction:column;gap:14px;"><div class="card"><span class="tag tag-orange">AKTU B.TECH 3RD SEMESTER</span>'+
+  '<h2 style="font-size:22px;font-weight:900;margin:6px 0;">AKTU B.Tech 3rd Semester – Study Material</h2>'+
+  '<p style="font-size:13px;color:var(--muted);">'+DRIVE_SUBJECTS.length+' subjects ke folder. <b>Open Folder</b> dabakar Drive kholein. Har subject ke saamne <b>Notes</b> box mein apne points likhein, wo is phone/browser mein save rehte hain.</p></div>';
+  DRIVE_SUBJECTS.forEach(function(x,i){
+    var nt=String(N[i]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    h+='<div class="card drv-row"><div class="drv-main">'+
+      '<div class="drv-no">'+(i+1)+'</div>'+
+      '<div class="drv-info"><div class="drv-name">'+x.i+' '+x.n+'</div><div class="drv-sub">'+x.d+'</div>'+
+      '<div class="drv-btns"><a class="btn btn-orange" href="'+drvUrl(x)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📂 Open Folder</a>'+
+      '<button class="btn btn-outline" onclick="drvCopy('+i+',this)">🔗 Copy Link</button></div></div></div>'+
+      '<div class="drv-notes"><label class="drv-lbl" for="drvN'+i+'">📝 Notes</label>'+
+      '<textarea id="drvN'+i+'" class="inp" rows="4" maxlength="2000" placeholder="Is subject ke important points, formulas ya revision date likhein..." oninput="drvSave('+i+',this.value)">'+nt+'</textarea></div></div>';
+  });
+  h+='<style>.drv-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}'+
+    '.drv-main{display:flex;gap:12px;align-items:flex-start;min-width:0}'+
+    '.drv-no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}'+
+    '.drv-name{font-size:17px;font-weight:800;overflow-wrap:anywhere}.drv-sub{font-size:12.5px;color:var(--muted);margin-top:2px}'+
+    '.drv-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
+    '.drv-lbl{display:block;font-size:12.5px;font-weight:800;margin-bottom:6px}.drv-notes textarea{width:100%;resize:vertical;box-sizing:border-box}'+
+    '@media(max-width:720px){.drv-row{grid-template-columns:1fr}}</style></div>';
+  return h;
+}
+function drvSave(i,v){
+  if(!state.driveNotes)state.driveNotes={};
+  state.driveNotes[i]=String(v).slice(0,2000);
+  save();
+}
+function drvCopy(i,btn){
+  var u=drvUrl(DRIVE_SUBJECTS[i]),done=function(){var t=btn.textContent;btn.textContent='✅ Copied';setTimeout(function(){btn.textContent=t;},1500);};
+  try{navigator.clipboard.writeText(u).then(done,function(){window.prompt('Link copy karein:',u);});}catch(e){window.prompt('Link copy karein:',u);}
 }
 
 /* ===== My PDFs (saved in this browser via IndexedDB) ===== */
