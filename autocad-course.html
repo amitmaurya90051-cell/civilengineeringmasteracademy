@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoCAD Basic se Advance – Step by Step</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#475569;--ac:#f97316;--bd:#cbd5e1;--cm:#e8eef5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060b14;--card:#0d1629;--tx:#f1f5f9;--mu:#94a3b8;--ac:#f97316;--bd:#1e2d4a;--cm:#14213b}}
+:root[data-theme="dark"]{--bg:#060b14;--card:#0d1629;--tx:#f1f5f9;--mu:#94a3b8;--ac:#f97316;--bd:#1e2d4a;--cm:#14213b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:820px;margin-inline:auto}
+h1{font-size:1.35rem;margin:6px 0}
+.mu{color:var(--mu);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:12px 0}
+canvas{width:100%;display:block;border-radius:10px;background:var(--cm);aspect-ratio:16/10}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;border:1px solid var(--bd);background:var(--cm);color:var(--tx);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+code{background:var(--cm);border:1px solid var(--bd);border-radius:6px;padding:1px 7px;font:600 .85rem ui-monospace,Menlo,Consolas,monospace;display:inline-block;margin:2px 3px 2px 0}
+details{border-top:1px solid var(--bd);padding:8px 0}
+summary{font-weight:700;cursor:pointer}
+ol{padding-left:20px;margin:8px 0}
+.note{background:var(--cm);border-left:4px solid var(--ac);padding:8px 10px;border-radius:6px;font-size:.9rem;margin-top:8px}
+#tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+</style>
+</head>
+<body>
+<h1>📐 AutoCAD: Basic se Advance (Step by Step)</h1>
+<p class="mu">Commands standard hain (AutoCAD 2018–2025 par same). Menu ki jagah version ke hisaab se thodi badal sakti hai. 3D aur ANIPATH ke liye full AutoCAD chahiye, LT mein ye nahi milte.</p>
+
+<div class="card">
+<b>3D Animation: ghar kaise banta hai</b>
+<canvas id="c"></canvas>
+<p id="cap" style="margin:8px 0 0"></p>
+<div class="row"><button id="pv">◀ Pichla</button><button id="pl">▶ Play</button><button id="nx">Agla ▶</button></div>
+</div>
+
+<div id="tabs" class="row"></div>
+<div id="out" class="card"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const G=[
+["Basic",[
+["1. Setup aur Interface",["AutoCAD kholo → Start Drawing → acad.dwt (metric) template chuno.","Command line mein UNITS likho → Enter → Insertion scale: Millimeters → OK.","Status bar mein ON karo: F3 (OSNAP), F8 (ORTHO), F10 (POLAR), F12 (Dynamic Input).","Ctrl+S dabake .dwg save karo. Har 10 minute mein save karo."],["UNITS","QNEW","SAVEAS","ZOOM (Z)","PAN (P)","OPTIONS (OP)"],"Wheel scroll = zoom, wheel dabake drag = pan. Esc = cancel, Enter ya Space = pichli command repeat."],
+["2. Draw Commands",["LINE: L → Enter → start point click → agla point click → Enter (band karne ke liye C likho to close).","CIRCLE: C → center click → radius likho (jaise 500) → Enter.","RECTANGLE: REC → pehla corner click → D → length 5000 → width 4000 → click.","ARC: A → 3 points click karo. POLYGON: POL → sides 6 → center → I.","POLYLINE: PL se jude hue lines banao. Join karne ke liye PE → J."],["LINE (L)","CIRCLE (C)","RECTANG (REC)","ARC (A)","POLYGON (POL)","PLINE (PL)","ELLIPSE (EL)","PEDIT (PE)"],"Line ke liye direction mouse se do aur seedha distance type karo (Direct Distance Entry), ORTHO on rakho."],
+["3. Modify Commands",["Select: left se right window (sirf poora andar wala), right se left crossing (touch wala).","MOVE: M → object select → Enter → base point → destination.","COPY: CO → select → base point → baar baar click, Enter.","OFFSET: O → distance 230 → line select → side mein click (deewar ki motai).","TRIM: TR → Enter → extra hissa click. EXTEND: EX → Enter → line click.","FILLET: F → R → 0 → do lines click (corner saaf)."],["MOVE (M)","COPY (CO)","OFFSET (O)","TRIM (TR)","EXTEND (EX)","FILLET (F)","CHAMFER (CHA)","ROTATE (RO)","SCALE (SC)","MIRROR (MI)","ARRAY (AR)","STRETCH (S)","ERASE (E)"],"TRIM mein Shift dabake click karo to EXTEND ho jata hai."],
+["4. Precision (Coordinates aur OSNAP)",["Absolute point: 100,50 (origin se). Relative: @100,50 (pichle point se).","Polar: @500<45 (500 length, 45 degree).","OSNAP: OS → Endpoint, Midpoint, Center, Intersection tick karo.","Shift + right-click se ek baar ke liye snap chuno."],["OSNAP (OS)","GRID","ORTHO (F8)","POLAR (F10)","DIST (DI)","AREA (AA)","LIST (LI)"],"DI se doori aur AA se area naapo (plot area nikalne ke liye)."]
+]],
+["Intermediate",[
+["5. Layers aur Properties",["LA → New Layer. Naam do: WALL, DOOR, WINDOW, DIM, TEXT, CENTER.","Color aur Linetype set karo (CENTER ke liye LINETYPE → Load → CENTER).","Object select → layer dropdown se layer badlo.","MA (MATCHPROP) se ek object ki property dusre par copy karo."],["LAYER (LA)","LINETYPE (LT)","LTSCALE","PROPERTIES (Ctrl+1)","MATCHPROP (MA)","LAYISO","LAYUNISO"],"Linetype dashed na dikhe to LTSCALE ko 50 ya 100 kar do."],
+["6. Text aur Dimension",["DIMSTYLE (D) → New → naam ISO-25 → Text height 2.5, Arrow 2.5 → Primary Units precision 0.","Scale ke hisaab se Fit tab mein Use overall scale set karo.","DLI: Linear dimension. DCO: continue dimension. DRA: radius.","MTEXT (T) → box kheencho → text likho → Height set karo."],["DIMSTYLE (D)","DIMLINEAR (DLI)","DIMCONTINUE (DCO)","DIMALIGNED (DAL)","DIMRADIUS (DRA)","DIMANGULAR (DAN)","MTEXT (T)","TEXT (DT)","QDIM"],"Dimension ko hamesha DIM layer par rakho aur DIMSCALE plot scale se match karo."],
+["7. Hatch aur Block",["HATCH (H) → Pick Points → band area ke andar click → pattern (ANSI31, AR-CONC) → Enter.","BLOCK (B) → naam (DOOR-900) → Base point → objects select → OK.","INSERT (I) → block chuno → jagah click karo.","WBLOCK (W) se block alag .dwg file banao."],["HATCH (H)","BLOCK (B)","INSERT (I)","WBLOCK (W)","EXPLODE (X)","GROUP (G)"],"Hatch na bhare to area poora band nahi hai. PEDIT ya GAPTOL se gap theek karo."],
+["8. Layout aur Plot (PDF)",["Neeche Layout1 tab kholo. Right-click → Page Setup → Paper A3 + plotter DWG To PDF.","MV (MVIEW) se viewport banao, double-click karke andar jao.","Scale set karo (jaise 1:100). Bahar double-click karo (viewport lock).","Ctrl+P → Plot style monochrome.ctb → Preview → OK."],["LAYOUT","PAGESETUP","MVIEW (MV)","PLOT (Ctrl+P)","EXPORTPDF","TITLE BLOCK (INSERT)"],"Model space 1:1 mein draw karo, scale sirf layout mein lagao."]
+]],
+["Advanced",[
+["9. Xref, Table aur Data",["XREF (XR) → Attach DWG → Reference Type: Attachment → OK.","TABLE → rows aur columns do → data bharo. Excel se link ke liye DATALINK.","QSELECT se ek type ki saari objects ek saath select karo.","OVERKILL (duplicate lines hatao), PURGE (unused hatao), AUDIT (file repair)."],["XREF (XR)","TABLE","QSELECT","DATAEXTRACTION","OVERKILL","PURGE (PU)","AUDIT","RECOVER","FIELD"],"Kaam ke baad PURGE → Purge All se file size kam karo."],
+["10. 3D Modeling (Solids)",["Workspace badalo: 3D Modeling. View → SE Isometric (VIEW → SWISO ya ViewCube).","Rectangle banao → EXTRUDE (EXT) → select → height 3000 likho.","PRESSPULL (PRESS): band area par click karo aur upar kheencho.","BOX, CYLINDER, REVOLVE (REV), SWEEP, LOFT se shapes banao.","UNION (UNI) jodta hai, SUBTRACT (SU) kaatta hai (darwaza/khidki ka cut), INTERSECT common hissa rakhta hai."],["EXTRUDE (EXT)","PRESSPULL (PRESS)","BOX","CYLINDER (CYL)","REVOLVE (REV)","SWEEP","LOFT","UNION (UNI)","SUBTRACT (SU)","INTERSECT (IN)","3DMOVE (3M)","3DROTATE (3R)","FILLETEDGE","SLICE (SL)","UCS"],"UCS se plane badlo: UCS → F (face) → face par click. Phir wahi par draw karo."],
+["11. Visual Style, Material, Render",["VSCURRENT → Realistic / Conceptual / Shaded with edges.","MATERIALS (MAT) → material browser se material chuno → object par drag karo.","Light: SUNPROPERTIES se date, time set karo. POINTLIGHT se bulb lagao.","RENDER → output size 1920x1080 → Render window mein Save."],["VSCURRENT","MATERIALS (MAT)","LIGHT","SUNPROPERTIES","POINTLIGHT","RENDER (RR)","RENDERPRESETS","3DORBIT (3DO)"],"Render lamba ho to Draft preset use karo, final ke liye High."],
+["12. 3D Animation (ANIPATH, 100% working steps)",["Top view mein building ke charo taraf CIRCLE ya SPLINE draw karo (ye camera ka raasta hai).","Us path ko MOVE karke Z me upar uthao (jaise 6000), taaki camera upar se dikhe.","Command line mein ANIPATH likho → Enter.","Camera: Path chuno → Select Path (pick) → apna circle/spline select karo → naam do.","Target: Point chuno → Select Point → building ke beech click karo.","Settings: Frame rate 30, Duration 20 sec, Visual style Realistic, Format MP4, Resolution 1280x720.","Preview dekho → OK → file ka naam do. Video save ho jayegi."],["ANIPATH","SPLINE (SPL)","3DWALK","3DFLY","SHOWMOTION","NAVVCUBE","CAMERA","ANIMATIONS"],"Chhota alternative: 3DWALK chalao, Animation Settings se record karo. MP4 na mile to AVI chuno."]
+]],
+["Project",[
+["Mini Project: 10m x 8m ghar (1BHK)",["UNITS: mm. Layers banao WALL, DOOR, WINDOW, DIM.","REC → D → 10000 → 8000. Ye bahar ki line hai.","OFFSET 230 andar ki taraf. Andar ka rectangle partition ke liye hai.","LINE se kamre ke partition draw karo. TRIM se darwaze ke gap kholo (900 wide).","Door block (INSERT) aur window block lagao. HATCH se deewaron mein SOLID bharo.","DLI aur DCO se dimension lagao. MTEXT se kamre ke naam.","3D: WALL ki lines se PE → J, phir EXTRUDE 3000. SUBTRACT se darwaza/khidki ke cut.","Roof slab: BOX ya EXTRUDE 150. Material lagao, RENDER karo, ANIPATH se video banao."],["REC","OFFSET (O)","TRIM (TR)","INSERT (I)","HATCH (H)","DLI","EXTRUDE (EXT)","SUBTRACT (SU)","RENDER","ANIPATH"],"Pehle 2D plan poora karo, phir 3D. Har step ke baad Ctrl+S."]
+]]
+];
+const T=document.getElementById('tabs'),O=document.getElementById('out');
+function show(i){[...T.children].forEach((b,j)=>b.classList.toggle('on',i==j));
+O.innerHTML=G[i][1].map(l=>`<details${i==0&&l===G[0][1][0]?' open':''}><summary>${l[0]}</summary><ol>${l[1].map(s=>`<li>${s}</li>`).join('')}</ol><div>${l[2].map(c=>`<code>${c}</code>`).join('')}</div><div class="note">Note: ${l[3]}</div></details>`).join('')}
+G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g[0];b.onclick=()=>show(i);T.appendChild(b)});show(0);
+
+// 3D animation
+const ST=[["Step 1: 2D plan","REC → 10000 x 8000, phir OFFSET 230"],["Step 2: Deewarein","EXTRUDE ya PRESSPULL → height 3000"],["Step 3: Darwaza aur khidki","SUBTRACT se cut nikalo"],["Step 4: Chhat","BOX / EXTRUDE se roof, 3DMOVE se upar"],["Step 5: Material","MATERIALS → RENDER"],["Step 6: Camera animation","ANIPATH → camera path aur target point"]];
+let st=0,play=false,tm=0;
+const cv=document.getElementById('c'),cap=document.getElementById('cap');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1.6,.1,100);
+S.add(new THREE.AmbientLight(0xffffff,.7));const D=new THREE.DirectionalLight(0xffffff,.8);D.position.set(5,8,4);S.add(D);
+S.add(new THREE.GridHelper(14,14,0x888888,0x888888));
+const M=c=>new THREE.MeshStandardMaterial({color:c});
+const grey=0x9aa5b1,cols={wall:0xf2d9b0,roof:0xb5452f,door:0x6b3f1d,win:0x7ec8e3};
+const plan=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-2.5,0,-2],[2.5,0,-2],[2.5,0,2],[-2.5,0,2]].map(p=>new THREE.Vector3(...p))),new THREE.LineBasicMaterial({color:0x3b82f6}));S.add(plan);
+const wm=M(grey),walls=new THREE.Group();
+[[5,.15,0,-2],[5,.15,0,2],[.15,4,-2.5,0],[.15,4,2.5,0]].forEach(w=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w[0],1,w[1]===.15&&w[0]===5?w[1]:w[1]),wm);m.geometry.translate(0,.5,0);m.position.set(w[2],0,w[3]);walls.add(m)});
+walls.children[2].geometry=new THREE.BoxGeometry(.15,1,4).translate(0,.5,0);walls.children[3].geometry=new THREE.BoxGeometry(.15,1,4).translate(0,.5,0);
+walls.scale.y=.001;S.add(walls);
+const dm=M(grey),door=new THREE.Mesh(new THREE.BoxGeometry(.9,1.15,.22),dm);door.position.set(0,.58,2);
+const wim=M(grey),w1=new THREE.Mesh(new THREE.BoxGeometry(.22,.6,1),wim);w1.position.set(2.5,.9,0);
+const w2=w1.clone();w2.position.x=-2.5;w2.material=wim;
+const op=new THREE.Group();op.add(door,w1,w2);op.scale.setScalar(.001);S.add(op);
+const rm=M(grey),roof=new THREE.Mesh(new THREE.ConeGeometry(3.8,1.3,4),rm);roof.rotation.y=Math.PI/4;roof.position.y=4;roof.visible=false;S.add(roof);
+const cc=new THREE.Color();
+function lerpC(m,t){cc.setHex(t);m.color.lerp(cc,.08)}
+let ang=.8;
+function setSt(n){st=Math.max(0,Math.min(5,n));cap.innerHTML='<b>'+ST[st][0]+'</b><br><span class="mu">Command: '+ST[st][1]+'</span>'}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);R.setPixelRatio(Math.min(devicePixelRatio,2));C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();setSt(0);
+function loop(){requestAnimationFrame(loop);
+const k=.06,ty=st>=1?1.5:.001;walls.scale.y+=(ty-walls.scale.y)*k;
+op.scale.setScalar(op.scale.x+((st>=2?1:.001)-op.scale.x)*k);
+roof.visible=st>=3;const ry=st>=3?2.1:4;roof.position.y+=(ry-roof.position.y)*k;
+plan.material.opacity=1;
+const col=st>=4;lerpC(wm,col?cols.wall:grey);lerpC(rm,col?cols.roof:grey);lerpC(dm,col?cols.door:grey);lerpC(wim,col?cols.win:grey);
+ang+=st==5?.012:.003;const r=st==5?11:10,h=st==5?5+Math.sin(ang*2)*1.5:6;
+C.position.set(Math.sin(ang)*r,h,Math.cos(ang)*r);C.lookAt(0,1,0);R.render(S,C)}
+loop();
+document.getElementById('pv').onclick=()=>setSt(st-1);
+document.getElementById('nx').onclick=()=>setSt(st+1);
+document.getElementById('pl').onclick=e=>{play=!play;e.target.textContent=play?'❚❚ Pause':'▶ Play';clearInterval(tm);if(play){tm=setInterval(()=>{if(st>=5)setSt(0);else setSt(st+1)},3200)}};
+</script>
+<script>
+(function(){function s(){try{var d=parent.document.documentElement.classList.contains('dark');document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}}
+s();setInterval(s,800)})();
+</script>
+</body>
+</html>
